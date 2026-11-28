@@ -1,0 +1,58 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.ia.router.idle": {
+   "loop": true,
+   "bones": {
+    "wheel_l": {
+     "rotation": [
+      "query.anim_time * -320",
+      0,
+      0
+     ]
+    },
+    "wheel_r": {
+     "rotation": [
+      "query.anim_time * -320",
+      0,
+      0
+     ]
+    },
+    "hull": {
+     "position": [
+      0,
+      "math.sin(query.anim_time * 110) * 0.4",
+      0
+     ]
+    }
+   }
+  },
+  "animation.ia.router.fast": {
+   "loop": true,
+   "bones": {
+    "wheel_l": {
+     "rotation": [
+      "query.anim_time * -400",
+      0,
+      0
+     ]
+    },
+    "wheel_r": {
+     "rotation": [
+      "query.anim_time * -400",
+      0,
+      0
+     ]
+    },
+    "orb": {
+     "rotation": [
+      0,
+      "query.anim_time * 90",
+      0
+     ],
+     "scale": "1 + math.sin(query.anim_time * 400) * 0.03"
+    }
+   }
+  }
+ }
+}

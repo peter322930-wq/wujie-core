@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:fx_eclipse_slash",
+   "materials": {
+    "default": "entity_beam_additive"
+   },
+   "textures": {
+    "default": "textures/entity/ia/fx_eclipse_slash"
+   },
+   "geometry": {
+    "default": "geometry.ia.fx_eclipse_slash"
+   },
+   "animations": {
+    "sweep": "animation.fx_eclipse_slash.sweep"
+   },
+   "scripts": {
+    "animate": [
+     "sweep"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

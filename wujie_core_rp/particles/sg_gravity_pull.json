@@ -1,0 +1,79 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "ia:sg_gravity_pull",
+   "basic_render_parameters": {
+    "material": "particles_add",
+    "texture": "textures/particle/ia/sg_flow"
+   }
+  },
+  "components": {
+   "minecraft:emitter_lifetime_once": {
+    "active_time": "v.dur ? v.dur : 2"
+   },
+   "minecraft:emitter_rate_steady": {
+    "spawn_rate": 36,
+    "max_particles": 60
+   },
+   "minecraft:emitter_shape_sphere": {
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "radius": "v.radius ? v.radius : 16",
+    "surface_only": true,
+    "direction": "inwards"
+   },
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": 0.8
+   },
+   "minecraft:particle_initial_speed": "(v.radius ? v.radius : 16) / 0.8",
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     "2.2 * math.sin((v.particle_age / v.particle_lifetime) * 180) + 0.2",
+     0.28
+    ],
+    "facing_camera_mode": "lookat_direction",
+    "uv": {
+     "texture_width": 128,
+     "texture_height": 32,
+     "uv": [
+      0,
+      0
+     ],
+     "uv_size": [
+      128,
+      32
+     ]
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": {
+     "interpolant": "v.particle_age / v.particle_lifetime",
+     "gradient": {
+      "0.00": [
+       1,
+       0.8,
+       0.4,
+       0
+      ],
+      "0.50": [
+       1,
+       0.7,
+       0.3,
+       0.9
+      ],
+      "1.00": [
+       1,
+       0.95,
+       0.8,
+       0.3
+      ]
+     }
+    }
+   }
+  }
+ }
+}

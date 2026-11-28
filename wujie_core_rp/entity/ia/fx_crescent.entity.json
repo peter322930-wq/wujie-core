@@ -1,0 +1,31 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:fx_crescent",
+   "materials": {
+    "default": "entity_beam_additive"
+   },
+   "textures": {
+    "default": "textures/entity/ia/fx_crescent"
+   },
+   "geometry": {
+    "default": "geometry.ia.fx_crescent"
+   },
+   "animations": {
+    "fly": "animation.fx_crescent.fly"
+   },
+   "scripts": {
+    "animate": [
+     "fly"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "particle_effects": {
+    "trail": "ia:tg_wave_trail"
+   }
+  }
+ }
+}

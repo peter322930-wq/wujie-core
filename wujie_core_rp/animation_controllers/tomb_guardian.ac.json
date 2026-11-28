@@ -1,0 +1,433 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.ia.tomb_guardian": {
+   "initial_state": "base",
+   "states": {
+    "base": {
+     "animations": [
+      {
+       "walk": "q.modified_move_speed > 0.1"
+      },
+      {
+       "idle": "q.modified_move_speed <= 0.1"
+      }
+     ],
+     "transitions": [
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.15
+    },
+    "slash": {
+     "animations": [
+      "slash"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "iai_ready": {
+     "animations": [
+      "iai_ready"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "iai_strike": {
+     "animations": [
+      "iai_strike"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "crescent_wave": {
+     "animations": [
+      "crescent_wave"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "summon": {
+     "animations": [
+      "summon"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.15
+    },
+    "eclipse_roar": {
+     "animations": [
+      "eclipse_roar"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.15
+    },
+    "death": {
+     "animations": [
+      "death"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.15
+    },
+    "blink": {
+     "animations": [
+      "blink"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "clone_spawn": {
+     "animations": [
+      "clone_spawn"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "eclipse_slash": "q.property('ia:anim') == 10"
+      }
+     ],
+     "blend_transition": 0.08
+    },
+    "eclipse_slash": {
+     "animations": [
+      "eclipse_slash"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "slash": "q.property('ia:anim') == 1"
+      },
+      {
+       "iai_ready": "q.property('ia:anim') == 2"
+      },
+      {
+       "iai_strike": "q.property('ia:anim') == 3"
+      },
+      {
+       "crescent_wave": "q.property('ia:anim') == 4"
+      },
+      {
+       "summon": "q.property('ia:anim') == 5"
+      },
+      {
+       "eclipse_roar": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "blink": "q.property('ia:anim') == 8"
+      },
+      {
+       "clone_spawn": "q.property('ia:anim') == 9"
+      }
+     ],
+     "blend_transition": 0.08
+    }
+   }
+  }
+ }
+}

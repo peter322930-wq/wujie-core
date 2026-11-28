@@ -1,0 +1,17 @@
+{
+ "resource_pack_name": "immersive_aircraft_rp",
+ "texture_name": "atlas.terrain",
+ "padding": 8,
+ "num_mip_levels": 4,
+ "texture_data": {
+  "ia_auto_miner_side": {
+   "textures": "textures/blocks/ia_auto_miner_side"
+  },
+  "ia_auto_miner_top": {
+   "textures": "textures/blocks/ia_auto_miner_top"
+  },
+  "ia_auto_miner_bottom": {
+   "textures": "textures/blocks/ia_auto_miner_bottom"
+  }
+ }
+}

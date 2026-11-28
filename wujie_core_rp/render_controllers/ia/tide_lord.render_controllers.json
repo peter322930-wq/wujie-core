@@ -1,0 +1,30 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.ia.tide_lord": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.default",
+      "Texture.phantom"
+     ]
+    },
+    "materials": {
+     "Array.mat": [
+      "Material.default",
+      "Material.ghost"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Array.mat[q.property('ia:phantom')]"
+    }
+   ],
+   "textures": [
+    "Array.skin[q.property('ia:phantom')]"
+   ]
+  }
+ }
+}

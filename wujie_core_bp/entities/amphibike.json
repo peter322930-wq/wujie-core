@@ -1,0 +1,49 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ia:amphibike",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ia:in_water": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "component_groups": {
+      "ia:color_0": { "minecraft:variant": { "value": 0 } },
+      "ia:color_1": { "minecraft:variant": { "value": 1 } },
+      "ia:color_2": { "minecraft:variant": { "value": 2 } }
+    },
+    "components": {
+      "minecraft:type_family": { "family": [ "amphibike", "vehicle", "inanimate" ] },
+      "minecraft:variant": { "value": 0 },
+      "minecraft:collision_box": { "width": 1.4, "height": 1.2 },
+      "minecraft:health": { "value": 60, "max": 60 },
+      "minecraft:damage_sensor": { "triggers": [ { "cause": "all", "deals_damage": "no" } ] },
+      "minecraft:fire_immune": {},
+      "minecraft:breathable": { "breathes_water": true, "breathes_air": true, "total_supply": 15, "suffocate_time": 0 },
+      "minecraft:knockback_resistance": { "value": 1, "max": 1 },
+      "minecraft:persistent": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": true },
+      "minecraft:movement": { "value": 0.32 },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:input_ground_controlled": {},
+      "minecraft:variable_max_auto_step": { "base_value": 1.0625, "controlled_value": 1.0625, "jump_prevented_value": 0.5625 },
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "crouching_skip_interact": true,
+        "interact_text": "action.interact.ride.horse",
+        "family_types": [ "player" ],
+        "pull_in_entities": false,
+        "seats": [ { "position": [ 0, 0.72, -0.35 ], "min_rider_count": 0, "max_rider_count": 1 } ]
+      }
+    },
+    "events": {
+      "ia:color_0": { "add": { "component_groups": [ "ia:color_0" ] }, "remove": { "component_groups": [ "ia:color_1", "ia:color_2" ] } },
+      "ia:color_1": { "add": { "component_groups": [ "ia:color_1" ] }, "remove": { "component_groups": [ "ia:color_0", "ia:color_2" ] } },
+      "ia:color_2": { "add": { "component_groups": [ "ia:color_2" ] }, "remove": { "component_groups": [ "ia:color_0", "ia:color_1" ] } }
+    }
+  }
+}

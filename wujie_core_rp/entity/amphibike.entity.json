@@ -1,0 +1,34 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:amphibike",
+   "materials": { "default": "entity_emissive_alpha" },
+   "textures": {
+    "default": "textures/entity/ia/amphibike_white",
+    "black": "textures/entity/ia/amphibike_black",
+    "ice": "textures/entity/ia/amphibike_ice"
+   },
+   "geometry": { "default": "geometry.ia.amphibike" },
+   "animations": {
+    "idle": "animation.ia.amphibike.idle",
+    "wheels_spin": "animation.ia.amphibike.wheels_spin",
+    "lean": "animation.ia.amphibike.lean",
+    "to_water": "animation.ia.amphibike.to_water",
+    "to_land": "animation.ia.amphibike.to_land",
+    "water_idle": "animation.ia.amphibike.water_idle",
+    "mode": "controller.animation.ia.amphibike.mode"
+   },
+   "scripts": {
+    "initialize": [ "variable.lean = 0;", "variable.in_water = 0;" ],
+    "pre_animation": [
+     "variable.in_water = query.property('ia:in_water');",
+     "variable.lean = Math.clamp(query.yaw_speed * 0.05, -1, 1);"
+    ],
+    "animate": [ "mode" ]
+   },
+   "render_controllers": [ "controller.render.ia.amphibike" ],
+   "spawn_egg": { "base_color": "#e8ebf2", "overlay_color": "#c8a869" }
+  }
+ }
+}

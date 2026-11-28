@@ -1,0 +1,61 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.ia.fx_abyss_eye.spin": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "scale": [
+      "math.clamp(q.life_time / 0.5, 0, 1) * math.clamp((5.3 - q.life_time) / 0.3, 0, 1) * (1 + 0.04*math.sin(q.life_time*500))",
+      1,
+      "math.clamp(q.life_time / 0.5, 0, 1) * math.clamp((5.3 - q.life_time) / 0.3, 0, 1) * (1 + 0.04*math.sin(q.life_time*500))"
+     ]
+    },
+    "maw": {
+     "rotation": [
+      0,
+      "q.life_time * -40",
+      0
+     ]
+    },
+    "iris": {
+     "rotation": [
+      0,
+      "q.life_time * 95",
+      0
+     ]
+    },
+    "core": {
+     "rotation": [
+      0,
+      "q.life_time * 20",
+      0
+     ]
+    }
+   }
+  },
+  "animation.ia.fx_abyss_eye.fx": {
+   "animation_length": 5.6,
+   "particle_effects": {
+    "0.0": [
+     {
+      "effect": "inflow",
+      "locator": "center",
+      "pre_effect_script": "v.radius = 20; v.dur = 5;"
+     }
+    ],
+    "5.0": [
+     {
+      "effect": "shock",
+      "locator": "center",
+      "pre_effect_script": "v.radius = 22; v.dur = 0.9;"
+     },
+     {
+      "effect": "burst",
+      "locator": "center"
+     }
+    ]
+   }
+  }
+ }
+}

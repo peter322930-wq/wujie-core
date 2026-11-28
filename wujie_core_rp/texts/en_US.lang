@@ -1,0 +1,12 @@
+entity.ia:titan_golem.name=遠古鐵衛
+item.spawn_egg.entity.ia:titan_golem.name=遠古鐵衛 生怪蛋
+entity.ia:tomb_guardian.name=Tomb Guardian Oboro
+item.spawn_egg.entity.ia:tomb_guardian.name=Tomb Guardian Oboro
+entity.ia:tide_lord.name=Abyssal Tide Lord
+item.spawn_egg.entity.ia:tide_lord.name=Abyssal Tide Lord
+entity.ia:amphibike.name=Streamlight Amphibike
+item.spawn_egg.entity.ia:amphibike.name=Streamlight Amphibike
+entity.ia:star_god.name=Star Sovereign
+entity.ia:sg_planet.name=Planet
+entity.ia:sg_orb.name=Mini Planet
+entity.ia:router.name=Router Boat

@@ -1,0 +1,23 @@
+{
+ "format_version": "1.20.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "ia:oh_minecraft_golden_sword",
+   "menu_category": {
+    "category": "equipment",
+    "group": "itemGroup.name.sword"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "texture": "ia_ohv_gold_sword"
+   },
+   "minecraft:display_name": {
+    "value": "§c§l⚔ 副手武器§r"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:hand_equipped": true,
+   "minecraft:allow_off_hand": true
+  }
+ }
+}

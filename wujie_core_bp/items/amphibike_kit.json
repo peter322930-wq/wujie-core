@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ia:amphibike_kit",
+      "menu_category": { "category": "items" }
+    },
+    "components": {
+      "minecraft:icon": { "textures": { "default": "ia_amphibike_kit" } },
+      "minecraft:display_name": { "value": "§f§l流光水陸機車§r" },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": false,
+      "minecraft:can_destroy_in_creative": false
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.ia.ly_skydome.open": {
+   "loop": "hold_on_last_frame",
+   "bones": {
+    "dome": {
+     "scale": "math.min(1, 0.04 + query.anim_time * 1.1)",
+     "rotation": [
+      0,
+      "query.anim_time * 2",
+      0
+     ]
+    }
+   }
+  },
+  "animation.ia.ly_skydome.close": {
+   "loop": "hold_on_last_frame",
+   "bones": {
+    "dome": {
+     "scale": "math.max(0.02, 1 - query.anim_time * 1.1)"
+    }
+   }
+  }
+ }
+}

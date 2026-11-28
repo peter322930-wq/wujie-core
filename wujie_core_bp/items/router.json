@@ -1,0 +1,27 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "ia:router",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "ia_router"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "§b路遊器§r"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:glint": false,
+   "minecraft:use_modifiers": {
+    "use_duration": 0.05,
+    "movement_modifier": 1.0
+   }
+  }
+ }
+}

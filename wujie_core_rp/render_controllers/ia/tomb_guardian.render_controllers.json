@@ -1,0 +1,24 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.ia.tomb_guardian": {
+   "arrays": {
+    "textures": {
+     "Array.skin": [
+      "Texture.default",
+      "Texture.clone"
+     ]
+    }
+   },
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skin[q.property('ia:clone')]"
+   ]
+  }
+ }
+}

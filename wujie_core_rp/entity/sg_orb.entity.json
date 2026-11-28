@@ -1,0 +1,48 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:sg_orb",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "fire": "textures/entity/ia/sg_orb_fire",
+    "ice": "textures/entity/ia/sg_orb_ice",
+    "water": "textures/entity/ia/sg_orb_water",
+    "earth": "textures/entity/ia/sg_orb_earth"
+   },
+   "geometry": {
+    "fire": "geometry.ia.sg_orb_fire",
+    "ice": "geometry.ia.sg_orb_ice",
+    "water": "geometry.ia.sg_orb_water",
+    "earth": "geometry.ia.sg_orb_earth"
+   },
+   "animations": {
+    "spin": "animation.sg_orb.spin"
+   },
+   "scripts": {
+    "animate": [
+     "spin"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ia.sg_orb"
+   ],
+   "spawn_egg": {
+    "base_color": "#ffb020",
+    "overlay_color": "#2a6ad0"
+   },
+   "particle_effects": {
+    "trail_fire": "ia:sg_planet_trail_fire",
+    "trail_ice": "ia:sg_planet_trail_ice",
+    "trail_water": "ia:sg_planet_trail_water",
+    "trail_earth": "ia:sg_planet_trail_earth",
+    "touch_fire": "ia:sg_touch_fire",
+    "touch_ice": "ia:sg_touch_ice",
+    "touch_water": "ia:sg_touch_water",
+    "touch_earth": "ia:sg_touch_earth"
+   }
+  }
+ }
+}

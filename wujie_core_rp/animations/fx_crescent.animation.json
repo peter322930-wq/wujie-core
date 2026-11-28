@@ -1,0 +1,45 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.fx_crescent.fly": {
+   "loop": true,
+   "animation_length": 0.5,
+   "bones": {
+    "body": {
+     "scale": [
+      "math.min(q.life_time * 5, 1) * (1 + math.sin(q.anim_time * 1440) * 0.06)",
+      "math.min(q.life_time * 5, 1) * (1 + math.sin(q.anim_time * 1440) * 0.06)",
+      "math.min(q.life_time * 5, 1) * (1 + math.sin(q.anim_time * 1440) * 0.06)"
+     ],
+     "rotation": [
+      0,
+      0,
+      "math.sin(q.anim_time * 720) * 6"
+     ]
+    }
+   },
+   "particle_effects": {
+    "0.0": {
+     "effect": "trail",
+     "locator": "trail"
+    },
+    "0.1": {
+     "effect": "trail",
+     "locator": "trail"
+    },
+    "0.2": {
+     "effect": "trail",
+     "locator": "trail"
+    },
+    "0.3": {
+     "effect": "trail",
+     "locator": "trail"
+    },
+    "0.4": {
+     "effect": "trail",
+     "locator": "trail"
+    }
+   }
+  }
+ }
+}

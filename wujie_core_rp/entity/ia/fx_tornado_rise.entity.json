@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:fx_tornado_rise",
+   "materials": {
+    "default": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/entity/ia/fx_tornado_rise"
+   },
+   "geometry": {
+    "default": "geometry.ia.fx_tornado"
+   },
+   "animations": {
+    "spin": "animation.ia.fx_tornado.spin_rise",
+    "fx": "animation.ia.fx_tornado.fx_rise"
+   },
+   "scripts": {
+    "animate": [
+     "spin",
+     "fx"
+    ]
+   },
+   "particle_effects": {
+    "ring": "ia:td_tornado_ring",
+    "spiral": "ia:td_tornado_spiral",
+    "foam": "ia:td_tornado_foam"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

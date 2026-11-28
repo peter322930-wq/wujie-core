@@ -1,0 +1,12 @@
+entity.ia:titan_golem.name=遠古鐵衛
+item.spawn_egg.entity.ia:titan_golem.name=遠古鐵衛 生怪蛋
+entity.ia:tomb_guardian.name=殘月墓守・朧
+item.spawn_egg.entity.ia:tomb_guardian.name=殘月墓守・朧
+entity.ia:tide_lord.name=深淵潮主
+item.spawn_egg.entity.ia:tide_lord.name=深淵潮主
+entity.ia:amphibike.name=流光水陸機車
+item.spawn_egg.entity.ia:amphibike.name=流光水陸機車
+entity.ia:star_god.name=靈神
+entity.ia:sg_planet.name=星球
+entity.ia:sg_orb.name=迷你星球
+entity.ia:router.name=路遊器

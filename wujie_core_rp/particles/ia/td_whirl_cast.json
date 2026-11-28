@@ -1,0 +1,88 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "ia:td_whirl_cast",
+   "basic_render_parameters": {
+    "material": "particles_add",
+    "texture": "textures/particle/ia/td_fx_atlas"
+   }
+  },
+  "components": {
+   "minecraft:emitter_local_space": {
+    "position": true,
+    "rotation": false
+   },
+   "minecraft:emitter_rate_steady": {
+    "spawn_rate": 45,
+    "max_particles": 40
+   },
+   "minecraft:emitter_lifetime_once": {
+    "active_time": 1.6
+   },
+   "minecraft:emitter_shape_point": {},
+   "minecraft:particle_initialization": {
+    "per_update_expression": "v.u = v.particle_age / v.particle_lifetime; v.rr = 5.5 - 2.5*v.u; v.ang = v.particle_random_1*360 + v.particle_age*420;"
+   },
+   "minecraft:particle_motion_parametric": {
+    "relative_position": [
+     "v.rr*math.cos(v.ang)",
+     "-3 + v.particle_random_2*4 + v.u*2",
+     "v.rr*math.sin(v.ang)"
+    ],
+    "direction": [
+     "-math.sin(v.ang)",
+     "0.2",
+     "math.cos(v.ang)"
+    ]
+   },
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": 0.9
+   },
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     "1.0",
+     "0.09"
+    ],
+    "facing_camera_mode": "direction_x",
+    "uv": {
+     "texture_width": 128,
+     "texture_height": 128,
+     "uv": [
+      0,
+      32
+     ],
+     "uv_size": [
+      32,
+      32
+     ]
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": {
+     "gradient": {
+      "0.0": [
+       0.35,
+       1.0,
+       0.95,
+       0
+      ],
+      "0.3": [
+       0.35,
+       1.0,
+       0.95,
+       1
+      ],
+      "1.0": [
+       0.55,
+       0.22,
+       1.0,
+       0
+      ]
+     },
+     "interpolant": "v.particle_age / v.particle_lifetime"
+    }
+   }
+  }
+ }
+}

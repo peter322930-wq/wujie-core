@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:tide_echo",
+   "materials": { "default": "entity_alphablend" },
+   "textures": { "default": "textures/entity/ia/fx_tide_phantom" },
+   "geometry": { "default": "geometry.ia.tide_lord" },
+   "animations": {
+    "idle": "animation.tide_lord.idle",
+    "swim": "animation.tide_lord.swim",
+    "bite": "animation.tide_lord.bite",
+    "emerge": "animation.tide_lord.emerge",
+    "ctrl": "controller.animation.ia.tide_echo",
+    "phantom_trail": "animation.ia.fx_tide_phantom.trail"
+   },
+   "scripts": { "animate": ["ctrl", "phantom_trail"] },
+   "render_controllers": ["controller.render.ia.tide_echo"],
+   "particle_effects": {
+    "trail": "ia:td_phantom_trail",
+    "bite_burst": "ia:td_bite_burst"
+   },
+   "sound_effects": {
+    "bite_snap": "mob.ravager.bite",
+    "splash": "random.splash"
+   }
+  }
+ }
+}

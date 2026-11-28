@@ -1,0 +1,121 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.ia.fx_tornado.spin_rise": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "scale": [
+      "math.min(math.clamp(q.life_time / 0.4, 0, 1), math.clamp((9.3 - q.life_time) / 0.5, 0, 1))",
+      "math.min(math.clamp(q.life_time / 0.4, 0, 1), math.clamp((9.3 - q.life_time) / 0.5, 0, 1))",
+      "math.min(math.clamp(q.life_time / 0.4, 0, 1), math.clamp((9.3 - q.life_time) / 0.5, 0, 1))"
+     ],
+     "rotation": [
+      "math.sin(q.life_time*90)*4",
+      0,
+      "math.cos(q.life_time*70)*4"
+     ]
+    },
+    "spin": {
+     "rotation": [
+      0,
+      "q.life_time * -330",
+      0
+     ]
+    },
+    "core": {
+     "rotation": [
+      0,
+      "q.life_time * 180",
+      0
+     ],
+     "scale": [
+      "1 + 0.08*math.sin(q.life_time*400)",
+      1,
+      "1 + 0.08*math.sin(q.life_time*400)"
+     ]
+    }
+   }
+  },
+  "animation.ia.fx_tornado.spin_drag": {
+   "loop": true,
+   "bones": {
+    "root": {
+     "scale": [
+      "math.min(math.clamp(q.life_time / 0.4, 0, 1), math.clamp((9.3 - q.life_time) / 0.5, 0, 1))",
+      "math.min(math.clamp(q.life_time / 0.4, 0, 1), math.clamp((9.3 - q.life_time) / 0.5, 0, 1))",
+      "math.min(math.clamp(q.life_time / 0.4, 0, 1), math.clamp((9.3 - q.life_time) / 0.5, 0, 1))"
+     ],
+     "rotation": [
+      "math.sin(q.life_time*90)*4",
+      0,
+      "math.cos(q.life_time*70)*4"
+     ]
+    },
+    "spin": {
+     "rotation": [
+      0,
+      "q.life_time * 330",
+      0
+     ]
+    },
+    "core": {
+     "rotation": [
+      0,
+      "q.life_time * -180",
+      0
+     ],
+     "scale": [
+      "1 + 0.08*math.sin(q.life_time*400)",
+      1,
+      "1 + 0.08*math.sin(q.life_time*400)"
+     ]
+    }
+   }
+  },
+  "animation.ia.fx_tornado.fx_rise": {
+   "animation_length": 9.5,
+   "particle_effects": {
+    "0.0": [
+     {
+      "effect": "ring",
+      "locator": "base",
+      "pre_effect_script": "v.kind = 0; v.dur = 9; v.radius = 2.6;"
+     },
+     {
+      "effect": "spiral",
+      "locator": "base",
+      "pre_effect_script": "v.kind = 0; v.dur = 9; v.radius = 2.6;"
+     },
+     {
+      "effect": "foam",
+      "locator": "base",
+      "pre_effect_script": "v.kind = 0; v.dur = 9; v.radius = 2.6;"
+     }
+    ]
+   }
+  },
+  "animation.ia.fx_tornado.fx_drag": {
+   "animation_length": 9.5,
+   "particle_effects": {
+    "0.0": [
+     {
+      "effect": "ring",
+      "locator": "base",
+      "pre_effect_script": "v.kind = 1; v.dur = 9; v.radius = 2.6;"
+     },
+     {
+      "effect": "spiral",
+      "locator": "base",
+      "pre_effect_script": "v.kind = 1; v.dur = 9; v.radius = 2.6;"
+     },
+     {
+      "effect": "foam",
+      "locator": "base",
+      "pre_effect_script": "v.kind = 1; v.dur = 9; v.radius = 2.6;"
+     }
+    ]
+   }
+  }
+ }
+}

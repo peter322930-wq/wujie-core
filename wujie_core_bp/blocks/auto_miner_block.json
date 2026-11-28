@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ia:auto_miner_block",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ia_auto_miner_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "ia_auto_miner_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "ia_auto_miner_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:display_name": "§6§l自動採礦機§r",
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:movable": {
+        "movement_type": "immovable"
+      },
+      "minecraft:flammable": false,
+      "minecraft:light_emission": 3,
+      "minecraft:map_color": "#ECB028"
+    }
+  }
+}

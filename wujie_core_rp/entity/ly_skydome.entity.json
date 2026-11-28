@@ -1,0 +1,30 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:ly_skydome",
+   "materials": {
+    "default": "entity_emissive"
+   },
+   "textures": {
+    "default": "textures/entity/ia/ly_galaxy"
+   },
+   "geometry": {
+    "default": "geometry.ia.ly_skydome"
+   },
+   "animations": {
+    "open": "animation.ia.ly_skydome.open",
+    "close": "animation.ia.ly_skydome.close",
+    "ctrl": "controller.animation.ia.ly_skydome"
+   },
+   "scripts": {
+    "animate": [
+     "ctrl"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ia.ly_skydome"
+   ]
+  }
+ }
+}

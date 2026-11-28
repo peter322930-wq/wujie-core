@@ -1,0 +1,121 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.planet_staff.first_person_hold": {
+   "loop": true,
+   "bones": {
+    "planet_staff": {
+     "rotation": [
+      -25,
+      -20,
+      -15
+     ],
+     "position": [
+      -3,
+      -9,
+      -2
+     ],
+     "scale": 0.16
+    },
+    "orbit_spin": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "6.0": [
+       0,
+       360,
+       0
+      ]
+     }
+    },
+    "orbit": {
+     "scale": 0.5
+    }
+   }
+  },
+  "animation.planet_staff.third_person_hold": {
+   "loop": true,
+   "bones": {
+    "planet_staff": {
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      -1,
+      -1
+     ]
+    },
+    "orbit_spin": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "6.0": [
+       0,
+       360,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.planet_staff.summon": {
+   "animation_length": 0.6,
+   "bones": {
+    "planet_staff": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": [
+       -35,
+       0,
+       0
+      ],
+      "0.4": [
+       15,
+       0,
+       0
+      ],
+      "0.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "scale": {
+      "0.0": 1,
+      "0.25": 1.5,
+      "0.6": 1
+     }
+    },
+    "orbit_spin": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.6": [
+       0,
+       720,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

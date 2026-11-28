@@ -1,0 +1,96 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.blood_scythe.first_person_hold": {
+   "loop": true,
+   "bones": {
+    "blood_scythe": {
+     "rotation": [
+      -25,
+      -20,
+      -15
+     ],
+     "position": [
+      -4,
+      1,
+      -2
+     ],
+     "scale": 0.6
+    }
+   }
+  },
+  "animation.blood_scythe.third_person_hold": {
+   "loop": true,
+   "bones": {
+    "blood_scythe": {
+     "rotation": [
+      90,
+      0,
+      0
+     ],
+     "position": [
+      0,
+      -1,
+      -1
+     ]
+    }
+   }
+  },
+  "animation.blood_scythe.sweep": {
+   "animation_length": 0.5,
+   "bones": {
+    "blood_scythe": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.12": [
+       -20,
+       -70,
+       -15
+      ],
+      "0.3": [
+       10,
+       110,
+       20
+      ],
+      "0.42": [
+       5,
+       95,
+       10
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.12": [
+       1,
+       0,
+       1
+      ],
+      "0.3": [
+       -2,
+       0,
+       -2
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

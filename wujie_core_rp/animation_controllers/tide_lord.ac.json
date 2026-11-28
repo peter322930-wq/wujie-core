@@ -1,0 +1,339 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.ia.tide_lord": {
+   "initial_state": "base",
+   "states": {
+    "base": {
+     "animations": [
+      "swim"
+     ],
+     "transitions": [
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "bite": {
+     "animations": [
+      "bite"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "tornado_cast": {
+     "animations": [
+      "tornado_cast"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "whirlpool": {
+     "animations": [
+      "whirlpool"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "tide_roar": {
+     "animations": [
+      "tide_roar"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "dive": {
+     "animations": [
+      "dive"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "emerge": {
+     "animations": [
+      "emerge"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "death": {
+     "animations": [
+      "death"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "devour": "q.property('ia:anim') == 8"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "devour": {
+     "animations": [
+      "devour"
+     ],
+     "transitions": [
+      {
+       "base": "q.property('ia:anim') == 0"
+      },
+      {
+       "bite": "q.property('ia:anim') == 1"
+      },
+      {
+       "tornado_cast": "q.property('ia:anim') == 2"
+      },
+      {
+       "whirlpool": "q.property('ia:anim') == 3"
+      },
+      {
+       "tide_roar": "q.property('ia:anim') == 4"
+      },
+      {
+       "dive": "q.property('ia:anim') == 5"
+      },
+      {
+       "emerge": "q.property('ia:anim') == 6"
+      },
+      {
+       "death": "q.property('ia:anim') == 7"
+      }
+     ],
+     "blend_transition": 0.2
+    }
+   }
+  },
+  "controller.animation.ia.tide_lord_tide": {
+   "initial_state": "none",
+   "states": {
+    "none": {
+     "transitions": [
+      {
+       "ebb": "(q.has_property('ia:tide') ? q.property('ia:tide') : 0) == 1"
+      },
+      {
+       "flood": "(q.has_property('ia:tide') ? q.property('ia:tide') : 0) == 2"
+      }
+     ]
+    },
+    "ebb": {
+     "animations": [
+      "tide_ebb"
+     ],
+     "transitions": [
+      {
+       "none": "(q.has_property('ia:tide') ? q.property('ia:tide') : 0) == 0 || q.property('ia:anim') == 7"
+      },
+      {
+       "flood": "(q.has_property('ia:tide') ? q.property('ia:tide') : 0) == 2"
+      }
+     ]
+    },
+    "flood": {
+     "animations": [
+      "tide_flood"
+     ],
+     "transitions": [
+      {
+       "none": "(q.has_property('ia:tide') ? q.property('ia:tide') : 0) == 0 || q.property('ia:anim') == 7"
+      },
+      {
+       "ebb": "(q.has_property('ia:tide') ? q.property('ia:tide') : 0) == 1"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

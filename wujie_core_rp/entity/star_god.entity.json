@@ -1,0 +1,55 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:star_god",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/ia/star_god",
+    "phase2": "textures/entity/ia/star_god_p2",
+    "glow": "textures/entity/ia/star_god_glow"
+   },
+   "geometry": {
+    "default": "geometry.ia.star_god"
+   },
+   "animations": {
+    "idle": "animation.star_god.idle",
+    "blink_out": "animation.star_god.blink_out",
+    "blink_in": "animation.star_god.blink_in",
+    "shockwave": "animation.star_god.shockwave",
+    "gravity": "animation.star_god.gravity",
+    "phase2": "animation.star_god.phase2",
+    "death": "animation.star_god.death",
+    "idle_p2": "animation.star_god.idle_p2",
+    "ctrl": "controller.animation.ia.star_god"
+   },
+   "scripts": {
+    "animate": [
+     "ctrl"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ia.star_god"
+   ],
+   "spawn_egg": {
+    "base_color": "#ffb020",
+    "overlay_color": "#fff4d0"
+   },
+   "particle_effects": {
+    "blink_burst": "ia:sg_blink_burst",
+    "blink_mark": "ia:sg_blink_mark",
+    "shock_warn": "ia:sg_shock_warn",
+    "shock_ring": "ia:sg_shock_ring",
+    "gravity_pull": "ia:sg_gravity_pull",
+    "gravity_blast": "ia:sg_gravity_blast",
+    "phase2_burst": "ia:sg_phase2_burst",
+    "death_nova": "ia:sg_death_nova",
+    "blink_beam": "ia:sg_blink_beam",
+    "blast_ring": "ia:sg_blast_ring",
+    "flash": "ia:sg_flash"
+   }
+  }
+ }
+}

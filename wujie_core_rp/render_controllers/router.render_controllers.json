@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "render_controllers": {
+  "controller.render.ia.router": {
+   "geometry": "Geometry.default",
+   "textures": [
+    "Texture.default"
+   ],
+   "materials": [
+    {
+     "*": "Material.glow"
+    }
+   ],
+   "part_visibility": [
+    {
+     "*": true
+    },
+    {
+     "orb": "query.property('ia:dash')"
+    }
+   ]
+  },
+  "controller.render.ia.router_hull": {
+   "geometry": "Geometry.hull",
+   "textures": [
+    "Texture.boat"
+   ],
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ]
+  }
+ }
+}

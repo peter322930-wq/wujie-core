@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.ia.tide_echo": {
+   "initial_state": "rise",
+   "states": {
+    "rise": {
+     "animations": ["emerge"],
+     "transitions": [ { "h1": "q.property('ia:hit') == 1" } ],
+     "blend_transition": 0.1
+    },
+    "h1": {
+     "animations": ["bite"],
+     "transitions": [ { "h2": "q.property('ia:hit') == 2" } ],
+     "blend_transition": 0.1
+    },
+    "h2": {
+     "animations": ["bite"],
+     "transitions": [ { "h3": "q.property('ia:hit') == 3" } ],
+     "blend_transition": 0.1
+    },
+    "h3": {
+     "animations": ["bite"],
+     "blend_transition": 0.1
+    }
+   }
+  }
+ }
+}

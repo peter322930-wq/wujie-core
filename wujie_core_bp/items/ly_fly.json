@@ -1,0 +1,27 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "ia:ly_fly",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "ia_ly_fly"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "§a§l中國船會飛§r"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:glint": true,
+   "minecraft:use_modifiers": {
+    "use_duration": 0.05,
+    "movement_modifier": 1.0
+   }
+  }
+ }
+}

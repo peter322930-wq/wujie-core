@@ -1,0 +1,138 @@
+{
+ "resource_pack_name": "immersive_aircraft",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "ia_router": {
+   "textures": "textures/items/ly_router"
+  },
+  "ia_ly_dash": {
+   "textures": "textures/items/ly_dash"
+  },
+  "ia_ly_fly": {
+   "textures": "textures/items/ly_fly"
+  },
+  "ia_ly_star": {
+   "textures": "textures/items/ly_star"
+  },
+  "ia_auto_miner": {
+   "textures": "textures/items/auto_miner"
+  },
+  "ia_totem_charm": {
+   "textures": "textures/items/totem_charm"
+  },
+  "ia_planet_staff": {
+   "textures": "textures/items/planet_staff"
+  },
+  "ia_adm_watch": {
+   "textures": "textures/items/adm_watch"
+  },
+  "ia_adm_warp": {
+   "textures": "textures/items/adm_warp"
+  },
+  "ia_adm_scepter": {
+   "textures": "textures/items/adm_scepter"
+  },
+  "ia_adm_growth": {
+   "textures": "textures/items/adm_growth"
+  },
+  "ia_adm_feather": {
+   "textures": "textures/items/adm_feather"
+  },
+  "ia_adm_eye": {
+   "textures": "textures/items/adm_eye"
+  },
+  "ia_adm_copier": {
+   "textures": "textures/items/adm_copier"
+  },
+  "ia_amphibike_kit": {
+   "textures": "textures/items/amphibike_kit"
+  },
+  "ia_blueprint_projector": {
+   "textures": "textures/items/blueprint_projector"
+  },
+  "ia_blood_scythe": {
+   "textures": "textures/items/blood_scythe"
+  },
+  "ia_offhand_weapon": {
+   "textures": "textures/ia/items/offhand_weapon"
+  },
+  "ia_ding_feng_zhu": {
+   "textures": "textures/items/ding_feng_zhu"
+  },
+  "ia_tracking_book": {
+   "textures": "textures/items/book_enchanted"
+  },
+  "ia_evaporate_book": {
+   "textures": "textures/items/book_enchanted"
+  },
+  "ia_ohv_wood_sword": {
+   "textures": "textures/items/wood_sword"
+  },
+  "ia_ohv_gold_sword": {
+   "textures": "textures/items/gold_sword"
+  },
+  "ia_ohv_stone_sword": {
+   "textures": "textures/items/stone_sword"
+  },
+  "ia_ohv_copper_sword": {
+   "textures": "textures/items/copper_sword"
+  },
+  "ia_ohv_iron_sword": {
+   "textures": "textures/items/iron_sword"
+  },
+  "ia_ohv_diamond_sword": {
+   "textures": "textures/items/diamond_sword"
+  },
+  "ia_ohv_netherite_sword": {
+   "textures": "textures/items/netherite_sword"
+  },
+  "ia_ohv_wood_axe": {
+   "textures": "textures/items/wood_axe"
+  },
+  "ia_ohv_gold_axe": {
+   "textures": "textures/items/gold_axe"
+  },
+  "ia_ohv_stone_axe": {
+   "textures": "textures/items/stone_axe"
+  },
+  "ia_ohv_copper_axe": {
+   "textures": "textures/items/copper_axe"
+  },
+  "ia_ohv_iron_axe": {
+   "textures": "textures/items/iron_axe"
+  },
+  "ia_ohv_diamond_axe": {
+   "textures": "textures/items/diamond_axe"
+  },
+  "ia_ohv_netherite_axe": {
+   "textures": "textures/items/netherite_axe"
+  },
+  "ia_ohv_wooden_spear": {
+   "textures": "textures/items/wooden_spear"
+  },
+  "ia_ohv_golden_spear": {
+   "textures": "textures/items/golden_spear"
+  },
+  "ia_ohv_stone_spear": {
+   "textures": "textures/items/stone_spear"
+  },
+  "ia_ohv_copper_spear": {
+   "textures": "textures/items/copper_spear"
+  },
+  "ia_ohv_iron_spear": {
+   "textures": "textures/items/iron_spear"
+  },
+  "ia_ohv_diamond_spear": {
+   "textures": "textures/items/diamond_spear"
+  },
+  "ia_ohv_netherite_spear": {
+   "textures": "textures/items/netherite_spear"
+  },
+  "ia_ohv_mace": {
+   "textures": "textures/items/mace"
+  },
+  "ia_ohv_trident": {
+   "textures": "textures/items/trident"
+  }
+ }
+}

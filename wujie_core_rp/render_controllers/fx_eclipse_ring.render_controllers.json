@@ -1,0 +1,19 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.ia.fx_eclipse_ring": {
+   "geometry": "Geometry.default",
+   "textures": [
+    "Texture.default"
+   ],
+   "materials": [
+    {
+     "*": "Material.default"
+    },
+    {
+     "disc": "Material.disc"
+    }
+   ]
+  }
+ }
+}

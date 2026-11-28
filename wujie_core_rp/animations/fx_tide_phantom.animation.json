@@ -1,0 +1,25 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.ia.fx_tide_phantom.trail": {
+   "loop": true,
+   "animation_length": 1.0,
+   "particle_effects": {
+    "0.0": [
+     {
+      "effect": "trail",
+      "locator": "head_top"
+     },
+     {
+      "effect": "trail",
+      "locator": "body_mid"
+     },
+     {
+      "effect": "trail",
+      "locator": "tail_tip"
+     }
+    ]
+   }
+  }
+ }
+}

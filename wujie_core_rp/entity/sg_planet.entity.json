@@ -1,0 +1,52 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:sg_planet",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "fire": "textures/entity/ia/sg_planet_fire",
+    "ice": "textures/entity/ia/sg_planet_ice",
+    "water": "textures/entity/ia/sg_planet_water",
+    "earth": "textures/entity/ia/sg_planet_earth"
+   },
+   "geometry": {
+    "fire": "geometry.ia.sg_planet_fire",
+    "ice": "geometry.ia.sg_planet_ice",
+    "water": "geometry.ia.sg_planet_water",
+    "earth": "geometry.ia.sg_planet_earth"
+   },
+   "animations": {
+    "spin": "animation.sg_planet.spin",
+    "pulse": "animation.sg_planet.pulse"
+   },
+   "scripts": {
+    "animate": [
+     "spin",
+     {
+      "pulse": "q.property('ia:pulse')"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ia.sg_planet"
+   ],
+   "spawn_egg": {
+    "base_color": "#2a6ad0",
+    "overlay_color": "#ff8a1a"
+   },
+   "particle_effects": {
+    "trail_fire": "ia:sg_planet_trail_fire",
+    "trail_ice": "ia:sg_planet_trail_ice",
+    "trail_water": "ia:sg_planet_trail_water",
+    "trail_earth": "ia:sg_planet_trail_earth",
+    "touch_fire": "ia:sg_touch_fire",
+    "touch_ice": "ia:sg_touch_ice",
+    "touch_water": "ia:sg_touch_water",
+    "touch_earth": "ia:sg_touch_earth"
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+﻿{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ia:blood_scythe",
+      "menu_category": { "category": "equipment", "group": "minecraft:itemGroup.name.sword" }
+    },
+    "components": {
+      "minecraft:icon": { "textures": { "default": "ia_blood_scythe" } },
+      "minecraft:display_name": { "value": "§4§l血月鐮刀§r" },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 16,
+      "minecraft:enchantable": { "slot": "sword", "value": 15 },
+      "minecraft:can_destroy_in_creative": false
+    }
+  }
+}

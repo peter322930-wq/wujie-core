@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:fx_abyss_eye",
+   "materials": {
+    "default": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/entity/ia/fx_abyss_eye"
+   },
+   "geometry": {
+    "default": "geometry.ia.fx_abyss_eye"
+   },
+   "animations": {
+    "spin": "animation.ia.fx_abyss_eye.spin",
+    "fx": "animation.ia.fx_abyss_eye.fx"
+   },
+   "scripts": {
+    "animate": [
+     "spin",
+     "fx"
+    ]
+   },
+   "particle_effects": {
+    "inflow": "ia:td_devour_inflow",
+    "shock": "ia:td_shock_ring",
+    "burst": "ia:td_rift_burst"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

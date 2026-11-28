@@ -1,0 +1,112 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ia:titan_golem",
+      "runtime_identifier": "minecraft:iron_golem",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "ia:wild": {
+        "minecraft:tameable": {
+          "probability": 0.1,
+          "tame_items": "iron_block",
+          "tame_event": { "event": "ia:on_tame", "target": "self" }
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "entity_types": { "filters": { "test": "is_family", "subject": "other", "operator": "not", "value": "creeper" } }
+        },
+        "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.6, "xz_dist": 12 }
+      },
+      "ia:tamed": {
+        "minecraft:is_tamed": {},
+        "minecraft:behavior.owner_hurt_by_target": { "priority": 1 },
+        "minecraft:behavior.owner_hurt_target": { "priority": 2 },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 2,
+          "entity_types": { "filters": { "test": "is_family", "subject": "other", "operator": "not", "value": "creeper" } }
+        }
+      },
+      "ia:follow": {
+        "minecraft:behavior.follow_owner": { "priority": 4, "speed_multiplier": 1.0, "start_distance": 8, "stop_distance": 3 },
+        "minecraft:behavior.random_stroll": { "priority": 8, "speed_multiplier": 0.5, "xz_dist": 4 }
+      },
+      "ia:wait": {
+        "minecraft:behavior.stay_while_sitting": { "priority": 3 }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["ia_titan", "irongolem", "mob"] },
+      "minecraft:health": { "value": 1500, "max": 1500 },
+      "minecraft:attack": { "damage": 80 },
+      "minecraft:scale": { "value": 1.2 },
+      "minecraft:collision_box": { "width": 1.4, "height": 2.9 },
+      "minecraft:movement": { "value": 0.27 },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:navigation.walk": { "avoid_damage_blocks": true, "avoid_water": true, "can_path_over_water": false, "can_open_doors": false },
+      "minecraft:follow_range": { "value": 48 },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:persistent": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": true },
+      "minecraft:nameable": {},
+      "minecraft:leashable": { "soft_distance": 4, "hard_distance": 6, "max_distance": 10 },
+      "minecraft:loot": { "table": "loot_tables/entities/ia_titan_golem.json" },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          { "cause": "fall", "deals_damage": "no" },
+          { "cause": "drowning", "deals_damage": "no" }
+        ]
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [ { "cause": "lava", "damage_per_tick": 4, "filters": { "subject": "self", "test": "in_lava" } } ]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "health_amount": 50,
+            "interact_text": "action.interact.repair",
+            "on_interact": { "filters": { "all_of": [
+              { "subject": "other", "test": "is_family", "value": "player" },
+              { "domain": "hand", "subject": "other", "test": "has_equipment", "value": "iron_ingot" },
+              { "test": "is_missing_health" }
+            ] } },
+            "play_sounds": "irongolem.repair",
+            "swing": false,
+            "use_item": true
+          }
+        ]
+      },
+      "minecraft:behavior.melee_box_attack": { "priority": 1, "track_target": true },
+      "minecraft:behavior.move_towards_target": { "priority": 2, "speed_multiplier": 0.9, "within_radius": 32 },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 3,
+        "must_see": true,
+        "must_reach": true,
+        "entity_types": [
+          { "filters": { "all_of": [
+            { "test": "is_family", "subject": "other", "value": "monster" },
+            { "test": "is_family", "subject": "other", "operator": "not", "value": "creeper" }
+          ] }, "max_dist": 16 }
+        ]
+      },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 6, "look_time": { "min": 1, "max": 2 } },
+      "minecraft:behavior.random_look_around": { "priority": 9 },
+      "minecraft:conditional_bandwidth_optimization": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": { "add": { "component_groups": ["ia:wild"] } },
+      "ia:on_tame": {
+        "remove": { "component_groups": ["ia:wild"] },
+        "add": { "component_groups": ["ia:tamed", "ia:follow"] }
+      },
+      "ia:wait": { "remove": { "component_groups": ["ia:follow"] }, "add": { "component_groups": ["ia:wait"] } },
+      "ia:resume": { "remove": { "component_groups": ["ia:wait"] }, "add": { "component_groups": ["ia:follow"] } }
+    }
+  }
+}

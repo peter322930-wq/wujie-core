@@ -1,0 +1,84 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:tide_lord",
+   "materials": {
+    "default": "entity_emissive_alpha",
+    "ghost": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/entity/ia/tide_lord",
+    "phantom": "textures/entity/ia/fx_tide_phantom"
+   },
+   "geometry": {
+    "default": "geometry.ia.tide_lord"
+   },
+   "animations": {
+    "idle": "animation.tide_lord.idle",
+    "swim": "animation.tide_lord.swim",
+    "bite": "animation.tide_lord.bite",
+    "tornado_cast": "animation.tide_lord.tornado_cast",
+    "whirlpool": "animation.tide_lord.whirlpool",
+    "tide_roar": "animation.tide_lord.tide_roar",
+    "dive": "animation.tide_lord.dive",
+    "emerge": "animation.tide_lord.emerge",
+    "death": "animation.tide_lord.death",
+    "ctrl": "controller.animation.ia.tide_lord",
+    "devour": "animation.tide_lord.devour",
+    "tide_ebb": "animation.tide_lord.tide_ebb",
+    "tide_flood": "animation.tide_lord.tide_flood",
+    "tide_ctrl": "controller.animation.ia.tide_lord_tide",
+    "phantom_trail": "animation.ia.fx_tide_phantom.trail"
+   },
+   "scripts": {
+    "animate": [
+     "ctrl",
+     "tide_ctrl",
+     {
+      "phantom_trail": "q.property('ia:phantom') == 1"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ia.tide_lord"
+   ],
+   "spawn_egg": {
+    "base_color": "#0b3b45",
+    "overlay_color": "#4ff0e0"
+   },
+   "particle_effects": {
+    "bite_burst": "ia:td_bite_burst",
+    "bite_mark": "ia:td_bite_mark",
+    "death_dark": "ia:td_death_dark",
+    "death_fade": "ia:td_death_fade",
+    "death_motes": "ia:td_death_motes",
+    "ebb_crack": "ia:td_ebb_crack",
+    "ebb_dim": "ia:td_ebb_dim",
+    "ebb_drip": "ia:td_ebb_drip",
+    "emerge_pillar": "ia:td_emerge_pillar",
+    "eye_flash": "ia:td_eye_flash",
+    "flood_glow": "ia:td_flood_glow",
+    "flood_push": "ia:td_flood_push",
+    "flood_shield": "ia:td_flood_shield",
+    "mouth_gather": "ia:td_mouth_gather",
+    "mouth_glow": "ia:td_mouth_glow",
+    "rift_burst": "ia:td_rift_burst",
+    "roar_wave": "ia:td_roar_wave",
+    "shock_ring": "ia:td_shock_ring",
+    "spout_burst": "ia:td_spout_burst",
+    "whirl_cast": "ia:td_whirl_cast",
+    "trail": "ia:td_phantom_trail"
+   },
+   "sound_effects": {
+    "bite_snap": "mob.ravager.bite",
+    "charge": "mob.warden.sonic_charge",
+    "death": "mob.elderguardian.death",
+    "roar": "mob.elderguardian.curse",
+    "spit": "bucket.empty_water",
+    "splash": "random.splash",
+    "warn_hum": "mob.guardian.attack"
+   }
+  }
+ }
+}

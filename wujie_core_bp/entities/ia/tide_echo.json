@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "ia:tide_echo",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "is_experimental": false,
+   "properties": {
+    "ia:hit": { "type": "int", "range": [0, 3], "default": 0, "client_sync": true }
+   }
+  },
+  "component_groups": {
+   "ia:gone": { "minecraft:instant_despawn": {} }
+  },
+  "components": {
+   "minecraft:type_family": { "family": ["ia_tide_echo", "inanimate"] },
+   "minecraft:health": { "value": 1000, "max": 1000 },
+   "minecraft:damage_sensor": { "triggers": [ { "cause": "all", "deals_damage": "no" } ] },
+   "minecraft:collision_box": { "width": 0.6, "height": 1.4 },
+   "minecraft:scale": { "value": 0.7 },
+   "minecraft:physics": { "has_gravity": false, "has_collision": false },
+   "minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },
+   "minecraft:knockback_resistance": { "value": 1.0 },
+   "minecraft:movement": { "value": 0.0 },
+   "minecraft:fire_immune": true,
+   "minecraft:breathable": { "total_supply": 15, "breathes_water": true, "breathes_air": true },
+   "minecraft:loot": { "table": "loot_tables/empty.json" },
+   "minecraft:experience_reward": { "on_death": "0" },
+   "minecraft:timer": { "looping": false, "time": 6, "randomInterval": false, "time_down_event": { "event": "ia:despawn", "target": "self" } }
+  },
+  "events": {
+   "ia:despawn": { "add": { "component_groups": ["ia:gone"] } }
+  }
+ }
+}

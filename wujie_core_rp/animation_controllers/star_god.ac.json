@@ -1,0 +1,210 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.ia.star_god": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "idle",
+      {
+       "idle_p2": "q.property('ia:phase') > 0.5"
+      }
+     ],
+     "blend_transition": 0.1,
+     "transitions": [
+      {
+       "blink_out": "q.property('ia:anim') == 1"
+      },
+      {
+       "blink_in": "q.property('ia:anim') == 2"
+      },
+      {
+       "shockwave": "q.property('ia:anim') == 3"
+      },
+      {
+       "gravity": "q.property('ia:anim') == 4"
+      },
+      {
+       "phase2": "q.property('ia:anim') == 5"
+      },
+      {
+       "death": "q.property('ia:anim') == 6"
+      }
+     ]
+    },
+    "blink_out": {
+     "animations": [
+      "blink_out",
+      {
+       "idle_p2": "q.property('ia:phase') > 0.5"
+      }
+     ],
+     "blend_transition": 0.1,
+     "transitions": [
+      {
+       "idle": "q.property('ia:anim') == 0"
+      },
+      {
+       "blink_in": "q.property('ia:anim') == 2"
+      },
+      {
+       "shockwave": "q.property('ia:anim') == 3"
+      },
+      {
+       "gravity": "q.property('ia:anim') == 4"
+      },
+      {
+       "phase2": "q.property('ia:anim') == 5"
+      },
+      {
+       "death": "q.property('ia:anim') == 6"
+      }
+     ]
+    },
+    "blink_in": {
+     "animations": [
+      "blink_in",
+      {
+       "idle_p2": "q.property('ia:phase') > 0.5"
+      }
+     ],
+     "blend_transition": 0.1,
+     "transitions": [
+      {
+       "idle": "q.property('ia:anim') == 0"
+      },
+      {
+       "blink_out": "q.property('ia:anim') == 1"
+      },
+      {
+       "shockwave": "q.property('ia:anim') == 3"
+      },
+      {
+       "gravity": "q.property('ia:anim') == 4"
+      },
+      {
+       "phase2": "q.property('ia:anim') == 5"
+      },
+      {
+       "death": "q.property('ia:anim') == 6"
+      }
+     ]
+    },
+    "shockwave": {
+     "animations": [
+      "shockwave",
+      {
+       "idle_p2": "q.property('ia:phase') > 0.5"
+      }
+     ],
+     "blend_transition": 0.1,
+     "transitions": [
+      {
+       "idle": "q.property('ia:anim') == 0"
+      },
+      {
+       "blink_out": "q.property('ia:anim') == 1"
+      },
+      {
+       "blink_in": "q.property('ia:anim') == 2"
+      },
+      {
+       "gravity": "q.property('ia:anim') == 4"
+      },
+      {
+       "phase2": "q.property('ia:anim') == 5"
+      },
+      {
+       "death": "q.property('ia:anim') == 6"
+      }
+     ]
+    },
+    "gravity": {
+     "animations": [
+      "gravity",
+      {
+       "idle_p2": "q.property('ia:phase') > 0.5"
+      }
+     ],
+     "blend_transition": 0.1,
+     "transitions": [
+      {
+       "idle": "q.property('ia:anim') == 0"
+      },
+      {
+       "blink_out": "q.property('ia:anim') == 1"
+      },
+      {
+       "blink_in": "q.property('ia:anim') == 2"
+      },
+      {
+       "shockwave": "q.property('ia:anim') == 3"
+      },
+      {
+       "phase2": "q.property('ia:anim') == 5"
+      },
+      {
+       "death": "q.property('ia:anim') == 6"
+      }
+     ]
+    },
+    "phase2": {
+     "animations": [
+      "phase2"
+     ],
+     "blend_transition": 0.1,
+     "transitions": [
+      {
+       "idle": "q.property('ia:anim') == 0"
+      },
+      {
+       "blink_out": "q.property('ia:anim') == 1"
+      },
+      {
+       "blink_in": "q.property('ia:anim') == 2"
+      },
+      {
+       "shockwave": "q.property('ia:anim') == 3"
+      },
+      {
+       "gravity": "q.property('ia:anim') == 4"
+      },
+      {
+       "death": "q.property('ia:anim') == 6"
+      }
+     ]
+    },
+    "death": {
+     "animations": [
+      "death",
+      {
+       "idle_p2": "q.property('ia:phase') > 0.5"
+      }
+     ],
+     "blend_transition": 0.0,
+     "transitions": [
+      {
+       "idle": "q.property('ia:anim') == 0"
+      },
+      {
+       "blink_out": "q.property('ia:anim') == 1"
+      },
+      {
+       "blink_in": "q.property('ia:anim') == 2"
+      },
+      {
+       "shockwave": "q.property('ia:anim') == 3"
+      },
+      {
+       "gravity": "q.property('ia:anim') == 4"
+      },
+      {
+       "phase2": "q.property('ia:anim') == 5"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

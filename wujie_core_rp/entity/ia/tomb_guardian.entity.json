@@ -1,0 +1,100 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "ia:tomb_guardian",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/ia/tomb_guardian",
+    "clone": "textures/entity/ia/tomb_guardian_clone"
+   },
+   "geometry": {
+    "default": "geometry.ia.tomb_guardian"
+   },
+   "animations": {
+    "idle": "animation.tomb_guardian.idle",
+    "walk": "animation.tomb_guardian.walk",
+    "slash": "animation.tomb_guardian.slash",
+    "iai_ready": "animation.tomb_guardian.iai_ready",
+    "iai_strike": "animation.tomb_guardian.iai_strike",
+    "crescent_wave": "animation.tomb_guardian.crescent_wave",
+    "summon": "animation.tomb_guardian.summon",
+    "eclipse_roar": "animation.tomb_guardian.eclipse_roar",
+    "death": "animation.tomb_guardian.death",
+    "blink": "animation.tomb_guardian.blink",
+    "clone_spawn": "animation.tomb_guardian.clone_spawn",
+    "eclipse_slash": "animation.tomb_guardian.eclipse_slash",
+    "ctrl": "controller.animation.ia.tomb_guardian",
+    "clone_trail": "animation.tomb_guardian.clone_trail"
+   },
+   "scripts": {
+    "animate": [
+     "ctrl",
+     {
+      "clone_trail": "q.property('ia:clone') == 1"
+     }
+    ]
+   },
+   "render_controllers": [
+    "controller.render.ia.tomb_guardian"
+   ],
+   "spawn_egg": {
+    "base_color": "#1b2340",
+    "overlay_color": "#9fd8ff"
+   },
+   "particle_effects": {
+    "blink_in": "ia:tg_blink_in",
+    "blink_out": "ia:tg_blink_out",
+    "clone_split": "ia:tg_clone_split",
+    "clone_trail": "ia:tg_clone_trail",
+    "death_embers": "ia:tg_death_embers",
+    "death_wisps": "ia:tg_death_wisps",
+    "eclipse_flash": "ia:tg_eclipse_flash",
+    "eclipse_sweep": "ia:tg_eclipse_sweep",
+    "flash_star": "ia:tg_flash_star",
+    "hit_burst": "ia:tg_hit_burst",
+    "iai_blood": "ia:tg_iai_blood",
+    "iai_core": "ia:tg_iai_core",
+    "iai_crescent": "ia:tg_iai_crescent",
+    "iai_flash": "ia:tg_iai_flash",
+    "iai_gather": "ia:tg_iai_gather",
+    "iai_glow": "ia:tg_iai_glow",
+    "roar_burst": "ia:tg_roar_burst",
+    "roar_gather": "ia:tg_roar_gather",
+    "roar_ring": "ia:tg_roar_ring",
+    "slash_charge": "ia:tg_slash_charge",
+    "slash_ring": "ia:tg_slash_ring",
+    "slash_smear": "ia:tg_slash_smear",
+    "slash_sparks": "ia:tg_slash_sparks",
+    "summon_dust": "ia:tg_summon_dust",
+    "summon_shock": "ia:tg_summon_shock",
+    "wave_charge": "ia:tg_wave_charge",
+    "wave_smear": "ia:tg_wave_smear"
+   },
+   "sound_effects": {
+    "tg_whoosh": "item.trident.throw",
+    "tg_slash": "game.player.attack.strong",
+    "tg_impact_s": "mace.smash_ground",
+    "tg_charge": "mob.warden.sonic_charge",
+    "tg_sheath": "block.bell.hit",
+    "tg_vanish": "mob.endermen.portal",
+    "tg_iai_boom": "mob.warden.sonic_boom",
+    "tg_cut": "mob.irongolem.crack",
+    "tg_charge2": "mob.evocation_illager.prepare_attack",
+    "tg_wave": "mob.wither.shoot",
+    "tg_summon_cast": "mob.evocation_illager.prepare_summon",
+    "tg_impact_l": "mace.heavy_smash_ground",
+    "tg_rise": "mob.warden.emerge",
+    "tg_roar": "mob.enderdragon.growl",
+    "tg_thunder": "item.trident.thunder",
+    "tg_crack": "mob.irongolem.crack",
+    "tg_knee": "random.anvil_land",
+    "tg_fade": "beacon.deactivate",
+    "tg_appear": "break.amethyst_block",
+    "tg_split": "mob.evocation_illager.cast_spell"
+   }
+  }
+ }
+}
