@@ -32,3 +32,11 @@ Economy and gameplay scripts of the Wujie Bedrock server: a global exchange (coi
 
 ## 授權
 MIT（見 LICENSE）。路遊器部分移植自 MIT 授權的原作，保留原作者聲明。
+
+## 參與貢獻
+
+歡迎 Bedrock 開發者協助改善效能。
+歡迎回報 Bug 和相容性問題。
+歡迎提出架構改善建議。
+Pull Request 請附上測試結果。
+請保留原有授權與第三方來源聲明。
