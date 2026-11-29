@@ -40,3 +40,11 @@ MIT（見 LICENSE）。路遊器部分移植自 MIT 授權的原作，保留原�
 歡迎提出架構改善建議。
 Pull Request 請附上測試結果。
 請保留原有授權與第三方來源聲明。
+
+## 贊助
+
+如果這個專案對你有幫助，歡迎請我喝杯咖啡支持開發：
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-支持這個專案-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/peter322930)
+
+https://ko-fi.com/peter322930
