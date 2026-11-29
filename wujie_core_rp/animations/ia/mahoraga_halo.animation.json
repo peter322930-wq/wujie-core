@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.ia.mahoraga_halo.spin": {
+      "loop": true,
+      "animation_length": 3.5,
+      "bones": {
+        "ia_halo": {
+          "rotation": {
+            "0.0":  [0, 0, 0],
+            "2.9":  [0, 0, 0],
+            "2.94": [0, 0, -20],
+            "3.02": [0, 0, -34],
+            "3.12": [0, 0, -43],
+            "3.22": [0, 0, -48],
+            "3.32": [0, 0, -44],
+            "3.42": [0, 0, -45.5],
+            "3.5":  [0, 0, -45]
+          },
+          "position": [0, "math.sin(q.life_time * 90) * 0.4", 0]
+        }
+      }
+    }
+  }
+}

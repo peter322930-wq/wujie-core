@@ -7838,7 +7838,7 @@ const oeArrowKbAt = new Map(); // victimId -> 上次被箭的衝擊推的時間�
 system.runInterval(() => { const n = Date.now(); for (const [k, t] of oeArrowKbAt) if (n - t > 5000) oeArrowKbAt.delete(k); }, 200);
 function oeKnockbackPush(victim, nx, nz, power, up, actorId) {
   if (!victim || !victim.isValid) return;
-  // 魔虛羅輪盤持有者：無視所有擊退（含副本小怪的超越擊退／衝擊）
+  // 無界輪盤持有者：無視所有擊退（含副本小怪的超越擊退／衝擊）
   try { if (victim.typeId === "minecraft:player" && globalThis.__iaKbImmune && globalThis.__iaKbImmune(victim)) return; } catch (_) {}
   const p = Math.max(0.05, Math.min(15, Number(power) || 0));
   const len = Math.hypot(nx, nz) || 1;
@@ -9149,7 +9149,7 @@ const DFZ_KNOCKBACK_CAUSES = new Set([
   "entityAttack", "entityExplosion", "blockExplosion", "projectile",
   "ramAttack", "sonicBoom", "maceSmash", "fireworks", "thorns"
 ]);
-// 魔虛羅：這些是持續性／環境傷害，不會擊退，抵銷反而會讓玩家走路卡一下
+// 無界輪盤：這些是持續性／環境傷害，不會擊退，抵銷反而會讓玩家走路卡一下
 const MHR_KB_SKIP_CAUSES = new Set([
   "fire", "fireTick", "lava", "magma", "poison", "wither", "starve", "drowning", "freezing",
   "fall", "flyIntoWall", "void", "suffocation", "temperature", "campfire", "soulCampfire", "stalactite", "stalagmite", "selfDestruct"
@@ -9270,9 +9270,9 @@ if (world.afterEvents && world.afterEvents.entityHurt) {
       const victim = ev.hurtEntity;
       if (!victim || victim.typeId !== "minecraft:player" || !victim.isValid) return;
       const cause = ev.damageSource ? ev.damageSource.cause : "";
-      // 魔虛羅輪盤（2026-11-08）：無視所有類型的擊退，閃電也算
+      // 無界輪盤（2026-11-08）：無視所有類型的擊退，閃電也算
       const mhr = !!(globalThis.__iaKbImmune && globalThis.__iaKbImmune(victim));
-      // 2026-11-13：魔虛羅持有者除了持續性傷害（火、毒、凋零、摔落…）以外全部抵銷——模組怪技能常用 magic／none 之類的類型擊飛
+      // 2026-11-13：無界輪盤持有者除了持續性傷害（火、毒、凋零、摔落…）以外全部抵銷——模組怪技能常用 magic／none 之類的類型擊飛
       if (mhr) { if (MHR_KB_SKIP_CAUSES.has(cause)) return; }
       else if (cause && !DFZ_KNOCKBACK_CAUSES.has(cause)) return;
       if (!mhr && !dingFengZhuEquipped(victim)) return;
@@ -9283,7 +9283,7 @@ if (world.afterEvents && world.afterEvents.entityHurt) {
           if (still()) dfzStopPlayer(victim);
         } catch (_) {}
       });
-      // 魔虛羅：模組怪技能常在受擊後 1~2 tick 才補一下擊飛，再抵銷一次
+      // 無界輪盤：模組怪技能常在受擊後 1~2 tick 才補一下擊飛，再抵銷一次
       if (mhr) {
         system.runTimeout(() => {
           try { if (still()) dfzStopPlayer(victim); } catch (_) {}
@@ -18921,7 +18921,7 @@ return { stat, equipped, autoEquip, openEquip, openHall, firstAircraftMax, award
 //   ・十連抽：10,000 金幣（100% 全額回流國庫，帳本：roulette_revenue）
 //   ・百連抽：100 顆下界之星（2026-11-10 起直接銷毀，不回流）
 //   ・17 樣獎品與嚴格機率配置（總權重 100,000 = 100.000%）：
-//       1.  魔虛羅輪盤                             0.015%  (15 / 100,000)  [SSS]
+//       1.  無界輪盤                             0.015%  (15 / 100,000)  [SSS]
 //       2.  終界傳送門框架                          0.050%  (50 / 100,000)  [SS]
 //       3.  全套 255 附魔獄髓鋤                      0.100%  (100 / 100,000) [SS]
 //       4.  各式原版鍛造模板 (18種隨機)              0.200%  (200 / 100,000) [SS]
@@ -18949,8 +18949,8 @@ const __roulette = (() => {
   const ROULETTE_PRIZES = [
     {
       id: "mahoraga_wheel",
-      name: "魔虛羅輪盤",
-      fullName: "§6§l【神域法寶】魔虛羅輪盤§r",
+      name: "無界輪盤",
+      fullName: "§6§l【神域法寶】無界輪盤§r",
       rarity: "SSS",
       rarityColor: "§6§l",
       rateStr: "0.015%",
@@ -19296,7 +19296,7 @@ const __roulette = (() => {
     } catch (_) {}
     try {
       const lore = item.getLore();
-      if (Array.isArray(lore) && lore.some((l) => typeof l === "string" && l.includes("魔虛羅輪盤"))) return true;
+      if (Array.isArray(lore) && lore.some((l) => typeof l === "string" && (l.includes("無界輪盤")))) return true;
     } catch (_) {}
     return false;
   }
@@ -19326,18 +19326,18 @@ const __roulette = (() => {
   function createMahoragaWheelItem() {
     let item = createSafeItemStack(["ia:mahoraga_wheel", "minecraft:nautilus_shell"], 1);
     if (!item) return null;
-    try { item.nameTag = "§6§l【神域法寶】魔虛羅輪盤§r"; } catch (_) {}
+    try { item.nameTag = "§6§l【神域法寶】無界輪盤§r"; } catch (_) {}
     try {
       item.setLore([
-        "§8◆ 咒術神具 · 魔虛羅輪盤 ◆",
-        "§6✦ 八握劍異戒神將·魔虛羅",
+        "§8◆ 神域法寶 · 無界輪盤 ◆",
+        "§6✦ 萬象適應之輪",
         "§e【萬象適應】放入副手或背包，免疫並驅散一切負面效果",
         "§b【永恆飽食】永久飽食，飢餓度永遠維持全滿",
-        "§a【六眼通明】常駐夜視，無視終界與地獄的一切迷霧",
+        "§a【明眸通夜】常駐夜視，無視終界與地獄的一切迷霧",
         "§d【不動如山】無視所有類型的擊退",
-        "§6【八握法輪】拿在副手時，法輪會浮在頭頂旋轉",
+        "§6【八輻法輪】拿在副手時，法輪會浮在頭頂旋轉",
         "§6【虛空不侵】免疫虛空傷害，墜入虛空會被拉回",
-        "§c※ 萬物退卻，八握之輪轉動即獲神明庇佑§r",
+        "§c※ 萬物退卻，輪轉之處即受庇佑§r",
         "§7天命輪盤 0.015% 極致神裝"
       ]);
     } catch (_) {}
@@ -19680,7 +19680,7 @@ const __roulette = (() => {
     body += `§7總權重累計：100,000 ｜ 總機率：§a100.000%§r\n`;
     body += `§7──────────────────────────\n`;
     body += `§6§l【SSS 級神裝】§r\n`;
-    body += `§6★ 魔虛羅輪盤 §7(0.015%)：適應世間萬象，免疫並驅散一切負面效果＋驅散太空怪物的侵蝕（減傷）＋永久飽食＋常駐夜視＋無視終界／地獄迷霧＋無視所有擊退（放在背包或副手即可）\n\n`;
+    body += `§6★ 無界輪盤 §7(0.015%)：適應世間萬象，免疫並驅散一切負面效果＋驅散太空怪物的侵蝕（減傷）＋永久飽食＋常駐夜視＋無視終界／地獄迷霧＋無視所有擊退（放在背包或副手即可）\n\n`;
     body += `§d§l【SS 級珍寶】§r\n`;
     body += `§d★ 終界傳送門框架 §7(0.050%)：原版基石框架方塊 × 1\n`;
     body += `§8★ 基岩 §7(0.030%)：生存挖不掉；副本、傳說 Boss 場地、出生點 20 區塊內不能放\n`;
@@ -19998,7 +19998,7 @@ const __roulette = (() => {
     }
     body += `§7──────────────────────────\n`;
     body += `§6§l【輪盤極致頭獎搶先看】§r\n`;
-    body += `§6★ 魔虛羅輪盤 §7(0.015%) ｜ 免疫負面效果與太空侵蝕＋永久飽食＋夜視＋無視迷霧與擊退\n`;
+    body += `§6★ 無界輪盤 §7(0.015%) ｜ 免疫負面效果與太空侵蝕＋永久飽食＋夜視＋無視迷霧與擊退\n`;
     body += `§d★ 終界傳送門框架 §7(0.050%) ｜ 原版傳送門基石\n`;
     body += `§8★ 基岩 §7(0.030%) ｜ 不滅之石（有放置限制與紀錄）\n`;
     body += `§d★ 全套 255 附魔獄髓鋤 §7(0.100%) ｜ 效率/耐久/修補 255 級神鋤\n`;
@@ -20061,7 +20061,7 @@ const __roulette = (() => {
     }).catch(() => {});
   }
 
-  // 2026-11-08 新增：魔虛羅輪盤 → 常駐夜視、無視終界／地獄（含模組）迷霧、無視所有擊退
+  // 2026-11-08 新增：無界輪盤 → 常駐夜視、無視終界／地獄（含模組）迷霧、無視所有擊退
   //   迷霧：在玩家的迷霧堆疊最上層放一層「正常遠距離」迷霧（Biomes & Beyond 資源包內建，玩家端一定有），
   //   每 2 秒用兩個 id 交替重新壓到最上面（先 push 新的再 remove 舊的，不會閃一下），模組之後再 push 也會被蓋回去。
   //   擊退：持有者名單給 8.8 定風珠的擊退抵銷與各個腳本擊退共用（globalThis.__iaKbImmune）
@@ -20072,7 +20072,7 @@ const __roulette = (() => {
   const mhrHolders = new Set();
   let mhrFogFlip = 0;
   globalThis.__iaKbImmune = (p) => { try { return !!p && mhrHolders.has(p.id); } catch (_) { return false; } };
-  // 2026-11-13 主人：「魔虛羅有防擊退，副本怪還是會擊退我」
+  // 2026-11-13 主人：「無界輪盤有防擊退，副本怪還是會擊退我」
   //   以前只靠受擊後下一 tick 讀速度再反推抵銷：玩家移動是客戶端說了算，伺服器讀到的速度常常是 0／慢一拍 → 抵銷不到；
   //   而且只認近戰／投射物／爆炸等傷害類型，模組怪技能（magic 等）的擊飛完全不管。
   //   → 根治：玩家實體（shrink_bread_bp/entities/player.json）加 ia:kb_immune 組件群（原版擊退抗性 100%），持有輪盤就開。
@@ -20102,17 +20102,20 @@ const __roulette = (() => {
       if (cont) {
         for (let i = 0; i < cont.size; i++) {
           const it = cont.getItem(i);
+          const oldName = it && it.typeId === "ia:mahoraga_wheel" && ((it.nameTag ?? "").includes("魔虛羅") || (it.getLore() ?? []).some((l) => typeof l === "string" && l.includes("魔虛羅")));   // 11-29 renamed to 無界輪盤
+          if (oldName) { cont.setItem(i, fresh()); p.sendMessage("§6[無界輪盤] 你的輪盤已更新為新名稱「無界輪盤」（效果不變）。"); continue; }
           if (it && it.typeId !== "ia:mahoraga_wheel" && isMahoragaWheel(it)) {
             cont.setItem(i, fresh());
-            p.sendMessage("§6[魔虛羅輪盤] 已將您的輪盤升級為正式版（新圖示，效果不變）。");
+            p.sendMessage("§6[無界輪盤] 已將您的輪盤升級為正式版（新圖示，效果不變）。");
           }
         }
       }
       const eq = p.getComponent("minecraft:equippable");
       const off = eq && eq.getEquipment("Offhand");
-      if (off && off.typeId !== "ia:mahoraga_wheel" && isMahoragaWheel(off)) {
+      if (off && off.typeId === "ia:mahoraga_wheel" && ((off.nameTag ?? "").includes("魔虛羅") || (off.getLore() ?? []).some((l) => typeof l === "string" && l.includes("魔虛羅")))) { eq.setEquipment("Offhand", fresh()); p.sendMessage("§6[無界輪盤] 你副手的輪盤已更新為新名稱「無界輪盤」（效果不變）。"); }
+      else if (off && off.typeId !== "ia:mahoraga_wheel" && isMahoragaWheel(off)) {
         eq.setEquipment("Offhand", fresh());
-        p.sendMessage("§6[魔虛羅輪盤] 已將您副手的輪盤升級為正式版（新圖示，效果不變）。");
+        p.sendMessage("§6[無界輪盤] 已將您副手的輪盤升級為正式版（新圖示，效果不變）。");
       }
     } catch (_) {}
   }
@@ -20175,7 +20178,7 @@ const __roulette = (() => {
       try { p.setVelocity?.({ x: 0, y: 0, z: 0 }); } catch (_) {}
       try { iaTempEffect(p, "resistance", 60, 4); } catch (_) {}
       mhrAdaptFx(p);
-      try { p.onScreenDisplay?.setActionBar("§6[魔虛羅輪盤] ✦ 萬象適應 ── 虛空無法吞噬您！"); } catch (_) {}
+      try { p.onScreenDisplay?.setActionBar("§6[無界輪盤] ✦ 萬象適應 ── 虛空無法吞噬您！"); } catch (_) {}
     } catch (_) {}
   }
   if (world.beforeEvents && world.beforeEvents.entityHurt) {
@@ -20198,7 +20201,7 @@ const __roulette = (() => {
     }
   }, 5);
 
-  // 魔虛羅輪盤被動 Tick：每秒清除負面效果並賦予永久飽食
+  // 無界輪盤被動 Tick：每秒清除負面效果並賦予永久飽食
   system.runInterval(() => {
     try {
       mhrFogFlip = 1 - mhrFogFlip;
@@ -20235,7 +20238,7 @@ const __roulette = (() => {
                 mhrAdaptFx(p);
                 try {
                   p.playSound("random.orb", { pitch: 1.8, volume: 0.8 });
-                  p.onScreenDisplay?.setActionBar(`§6[魔虛羅輪盤] ✦ 萬象適應 ── 已驅散【${NEGATIVE_EFFECTS_MAP[eff] || eff}】！`);
+                  p.onScreenDisplay?.setActionBar(`§6[無界輪盤] ✦ 萬象適應 ── 已驅散【${NEGATIVE_EFFECTS_MAP[eff] || eff}】！`);
                 } catch (_) {}
               }
             } catch (_) {}
@@ -20258,7 +20261,7 @@ const __roulette = (() => {
                 entity.removeEffect(ev.effectTypeId);
                 mhrAdaptFx(entity);
                 entity.playSound("random.orb", { pitch: 1.8, volume: 0.8 });
-                entity.onScreenDisplay?.setActionBar(`§6[魔虛羅輪盤] ✦ 萬象適應 ── 已驅散【${NEGATIVE_EFFECTS_MAP[ev.effectTypeId] || ev.effectTypeId}】！`);
+                entity.onScreenDisplay?.setActionBar(`§6[無界輪盤] ✦ 萬象適應 ── 已驅散【${NEGATIVE_EFFECTS_MAP[ev.effectTypeId] || ev.effectTypeId}】！`);
               } catch (_) {}
             });
           }
@@ -20280,7 +20283,7 @@ const __roulette = (() => {
         openRouletteMainMenu(target);
       } else if (cmd === "give_mahoraga" && target) {
         giveItemSafely(target, createMahoragaWheelItem());
-        target.sendMessage("§6[天命輪盤] 管理員發放了【魔虛羅輪盤】！");
+        target.sendMessage("§6[天命輪盤] 管理員發放了【無界輪盤】！");
       } else if (cmd === "give_ticket" && target) {
         giveItemSafely(target, createHardcoreDungeonTicketItem());
         target.sendMessage("§4[天命輪盤] 管理員發放了【極限無存檔挑戰券】！");
@@ -20307,7 +20310,7 @@ const __roulette = (() => {
     }, { namespaces: ["ia"] });
   } catch (_) {}
 
-  console.warn("[Roulette] 神域天命大輪盤系統已載入（17 樣獎品機率 100.000% · 魔虛羅萬象適應＋極限副本挑戰券）");
+  console.warn("[Roulette] 神域天命大輪盤系統已載入（17 樣獎品機率 100.000% · 無界輪盤萬象適應＋極限副本挑戰券）");
   return { openRouletteMainMenu, hasMahoragaWheel, createMahoragaWheelItem, createHardcoreDungeonTicketItem, createSpawnEggVoucherItem, generatePrizeItem, rollOnePrize };
 })();
 
@@ -27423,7 +27426,7 @@ export const __skyCitadel = (() => {
 // 入口：交易所 →「神域天命大輪盤」→「天命大富翁」
 // 玩法：每擲一次花 ROLL_PRICE 金幣，擲兩顆骰子在 24 格的環狀地圖上前進，停在哪格拿哪格的獎勵；
 //   擲出雙數（兩顆一樣）再免費擲一次；每經過起點一圈送下界之星。
-//   「天命寶庫」格抽大獎（魔虛羅輪盤、255 獄髓鋤、終界框、極限券、下界之星 ×100、斷魂 V…）。
+//   「天命寶庫」格抽大獎（無界輪盤、255 獄髓鋤、終界框、極限券、下界之星 ×100、斷魂 V…）。
 // 經濟：花的金幣全進國庫（國庫上限 1000 萬，滿了多出來的直接銷毀）。
 //   會變回金幣的獎勵（下界之星、幸運金庫、國庫紅利）期望值約為花費的 1 成，其餘 9 成是回收；
 //   其他獎勵是物品（鑽石、獄髓、超越裝備、附魔書…），只能在玩家之間交易，不會再印錢。
@@ -27533,7 +27536,7 @@ const __monopoly = (() => {
 
   // 天命寶庫（權重合計 1000）
   const VAULT = [
-    { w: 30, name: "§6§l魔虛羅輪盤", big: true, give: () => rouletteItem("mahoraga_wheel") },
+    { w: 30, name: "§6§l無界輪盤", big: true, give: () => rouletteItem("mahoraga_wheel") },
     { w: 60, name: "§d§l全套 255 附魔獄髓鋤", big: true, give: () => rouletteItem("netherite_hoe_255") },
     { w: 60, name: "§d§l終界傳送門框架", big: true, give: () => rouletteItem("end_portal_frame") },
     { w: 100, name: "§4§l極限無存檔挑戰券", big: true, give: () => rouletteItem("hardcore_ticket") },
@@ -27822,7 +27825,7 @@ const __monopoly = (() => {
     let body = `§f【玩家】§e${player.name}§r   §6錢包：§e${fmt(coins)}§6 金幣\n`;
     body += `§7已擲 §f${fmt(num(player, ROLLS_KEY))}§7 次｜繞了 §f${fmt(num(player, LAP_KEY))}§7 圈\n§7──────────────────────────\n`;
     body += boardPreview(pos);
-    body += `§7──────────────────────────\n§6天命寶庫§7：魔虛羅輪盤 3%｜255 獄髓鋤 6%｜終界框 6%｜極限券 10%｜下界之星×100 6%｜斷魂 V 5%`;
+    body += `§7──────────────────────────\n§6天命寶庫§7：無界輪盤 3%｜255 獄髓鋤 6%｜終界框 6%｜極限券 10%｜下界之星×100 6%｜斷魂 V 5%`;
     new ActionFormData().title("§c§l🎲 天命大富翁 🎲")
       .body(body)
       .button(`§6【 🎲 擲骰子 】\n§7${fmt(ROLL_PRICE)} 金幣`, "textures/items/gold_ingot")
@@ -46156,7 +46159,7 @@ const __spaceGuide = (() => {
   const VER_AST = "太空指南小行星帶篇 2026.11.28g";
   const PAGES_AST = [
     "§7§l🚀 太空指南§r\n§b§l小行星帶篇§r\n\n漂泊的龍族、\n侏儸紀生態小行星、\n恐龍馴服、母艦與\n龍王、龍骨鍛造。\n§8伺服器管委會",
-    "§c§l⚠ 先讀這頁§r\n§c掉進虛空會直接死，\n身上東西一起消失、\n拿不回來。§r\n只有§6魔虛羅輪盤§r或\n§d虛空閃避§r能把你拉回\n最後站穩的地面。",
+    "§c§l⚠ 先讀這頁§r\n§c掉進虛空會直接死，\n身上東西一起消失、\n拿不回來。§r\n只有§6無界輪盤§r或\n§d虛空閃避§r能把你拉回\n最後站穩的地面。",
     "§l目錄§r\n序章3 怎麼去6\n寒冷8 生態10\n恐龍14 馴服16\n道具21 龍族24\n母艦26 龍王27\n鍛造30 新武器32\n繁殖34 長老37\n龍巢39 稱號41",
     "§l【序章 · 一】§r\n福爾圖娜的傳說裡，\n從天上掉下來的\n「銀色的船」——\n就是龍族的遠征艦隊。\n\n他們被不講理的好運\n打敗、趕走了。",
     "§l【序章 · 二】§r\n旗艦斷成兩截，\n墜落在小行星帶。\n倖存的龍族在碎石間\n流浪，至今還在等\n那顆星球的好運\n「用完」的一天。",
@@ -46197,7 +46200,7 @@ const __spaceGuide = (() => {
     "§l【龍巢小行星】§r\n（820, 150, -420）\n龍巢守護者（蠻龍）和\n異特龍、翼手龍守著。\n守護者不在時（打倒或\n馴服），巢裡每 10 分鐘\n會出現一顆恐龍蛋。",
     "§l【隕石雨區】§r\n（-720, -640）附近\n半徑 220 格。\n地上出現§c紅圈§r就快閃開，\n隕石砸到扣 15% 血。\n會留下隕鐵、粗鈦，\n偶爾有能量電池。",
     "§l【12 稱號】§r\n星帶首航、星帶旅人、\n恐龍馴服師、侏儸紀\n牧場主、弒王者、艦隊\n的終結者、龍骨鍛造師、\n七地巡禮、壁畫解讀者、\n艦隊恩人、和平使者",
-    "§l【出發前檢查】§r\n□ 3 級火箭＋燃料\n□ 面罩＋氧氣罐\n□ 保溫護甲墊\n□ 魔虛羅／虛空閃避\n□ 麻醉吹箭\n□ 好裝備\n\n祝你在星帶平安！☄",
+    "§l【出發前檢查】§r\n□ 3 級火箭＋燃料\n□ 面罩＋氧氣罐\n□ 保溫護甲墊\n□ 無界輪盤／虛空閃避\n□ 麻醉吹箭\n□ 好裝備\n\n祝你在星帶平安！☄",
   ];
   function spaceBeltOpen() { try { new ItemStack("space:dragon_scale", 1); return true; } catch (_) { return false; } }
   function createBeltBook() {

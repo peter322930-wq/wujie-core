@@ -1,0 +1,37 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ia.mahoraga_halo",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [0, 2.5, 0]
+      },
+      "bones": [
+        {
+          "name": "ia_halo_root",
+          "binding": "'head'",
+          "pivot": [0, 24, 0]
+        },
+        {
+          "name": "ia_halo",
+          "parent": "ia_halo_root",
+          "pivot": [0, 43, 0],
+          "cubes": [
+            {
+              "origin": [-8, 35, 0],
+              "size": [16, 16, 0],
+              "uv": {
+                "north": { "uv": [0, 0], "uv_size": [128, 128] },
+                "south": { "uv": [128, 0], "uv_size": [-128, 128] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

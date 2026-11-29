@@ -455,7 +455,7 @@ TNT在領地結界內不會壞。`,
 §0所有，或是一無所有：
 骰子、硬幣、樂透、刮刮樂。
 大輪盤單抽1000：下界之星、
-附魔書、魔虛羅輪盤。
+附魔書、無界輪盤。
 大富翁每擲5萬、24格地圖。`,
 `§c§l【抽獎2】§r
 §0扭蛋機單抽1萬：藥水、
@@ -648,7 +648,7 @@ function splitIntoSafePages(rawPages, maxBytes = 220) {
  */
 export const GUIDE_BOOK_PAGE_COUNT = splitIntoSafePages(GUIDE_BOOK_PAGES, 220).length;
 // 2026-11-12：新版頁數反而變少（47→38），只看頁數不會換新 → 改用版本標記，lore 沒有這個標記的書都會換成新版
-export const GUIDE_BOOK_VERSION = "指南版本 2026.11.24c"; // STARGOD_VER
+export const GUIDE_BOOK_VERSION = "指南版本 2026.11.29a"; // STARGOD_VER
 const guideBookIsCurrent = (item) => { try { return (item.getLore() || []).some((l) => l.includes(GUIDE_BOOK_VERSION)); } catch (_) { return false; } };
 console.warn(`[GuideBook] 指南書頁數版本：${GUIDE_BOOK_PAGE_COUNT} 頁（低於此頁數的舊書會自動換新）`);
 
@@ -896,7 +896,7 @@ const GUIDE_NEW_SECTIONS = [
     `§6【🎲 賭場】§r 骰子大小、硬幣正反面（可跟莊家或玩家對賭）、樂透、刮刮樂（100 / 500 / 1000 幣）。\n\n` +
     `§6【🎡 神域天命大輪盤】§r 單抽 1,000 幣、10 連 10,000 幣、100 連用下界之星。\n` +
     `• 獎品：下界之星、各種資源、§d神域工匠附魔書§r（2%）、§b空中躍升書§r（2%）…\n` +
-    `• 極稀有大獎§5【魔虛羅輪盤】§r：帶在身上就有夜視、免擊退、掉進虛空自動救回，頭上還有光環。\n\n` +
+    `• 極稀有大獎§5【無界輪盤】§r：帶在身上就有夜視、免擊退、掉進虛空自動救回，頭上還有光環。\n\n` +
     `§6【🎲 天命大富翁】§r（在大輪盤選單裡）每擲 50,000 幣、10 連 500,000。2 顆骰子走 24 格：天命寶庫、神域書庫、機會卡；擲出對子再擲一次，繞完一圈送 5 顆下界之星。\n\n` +
     `§6【🥚 奇異扭蛋機】§r 單抽 10,000、10 連 90,000（10 連保底一個稀有）。\n` +
     `• 普通：模組藥水（包含可以丟出去的§d滯留藥水§r）｜稀有：更強的藥水｜史詩：飛刀技能卷軸｜傳說 0.03%：法杖附魔書§5【星界黑洞】§r（唯一來源）。\n` +
@@ -2731,7 +2731,7 @@ if (ENCH_BRIDGE_ENABLED && mc.world.beforeEvents?.entityHurt) {
         system.run(() => {
           try {
             if (!target.isValid || !attacker.isValid) return;
-            // 魔虛羅輪盤持有者無視所有擊退（2026-11-08）
+            // 無界輪盤持有者無視所有擊退（2026-11-08）
             if (target.typeId === "minecraft:player" && globalThis.__iaKbImmune && globalThis.__iaKbImmune(target)) return;
             const dx = target.location.x - attacker.location.x;
             const dz = target.location.z - attacker.location.z;

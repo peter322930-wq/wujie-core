@@ -1,5 +1,0 @@
-*.bak*
-.env
-*token*.txt
-*key*.txt
-__pycache__/

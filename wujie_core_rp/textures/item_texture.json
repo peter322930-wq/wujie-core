@@ -59,6 +59,9 @@
   "ia_ding_feng_zhu": {
    "textures": "textures/items/ding_feng_zhu"
   },
+  "ia_mahoraga_wheel": {
+   "textures": "textures/items/mahoraga_wheel"
+  },
   "ia_tracking_book": {
    "textures": "textures/items/book_enchanted"
   },
